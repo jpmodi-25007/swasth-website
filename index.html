@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swasth: medicine reminders and health care for the whole family</title>
+  <meta name="description" content="Swasth reminds you to take your medicines, keeps your health log, guides gentle exercise and alerts your family if a dose is missed. Works offline, in English, Hindi, Gujarati and Marathi.">
+  <meta name="theme-color" content="#0E7C72">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:title" content="Swasth: health care for the whole family">
+  <meta property="og:description" content="Medicine reminders, health log, guided exercise and family alerts. Works offline, in 4 languages.">
+  <meta property="og:image" content="assets/img/icon-512.png">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Swasth home">
+        <img src="assets/logo.svg" alt="" width="36" height="36"><span>Swasth</span>
+      </a>
+      <nav aria-label="Main">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#exercise">Exercise</a></li>
+          <li><a href="#family">Family</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a class="btn btn-small" href="#download">Get the app</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section class="hero">
+      <div class="blob blob-a" aria-hidden="true"></div>
+      <div class="blob blob-b" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow rise" style="--d:0ms"><span class="dot"></span> Made for Indian families</p>
+          <h1 class="rise" style="--d:90ms">Never miss a dose.<br><span class="grad">Stay well together.</span></h1>
+          <p class="lead rise" style="--d:180ms">Swasth reminds you to take your medicines, keeps your BP and sugar log, guides gentle exercise, and tells your family if a dose is missed. It works offline, in your language.</p>
+          <div class="cta-row rise" style="--d:270ms">
+            <a class="btn" href="#download">Get Swasth free</a>
+            <a class="btn btn-ghost" href="#features">See how it works</a>
+          </div>
+          <ul class="hero-points rise" style="--d:360ms">
+            <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Works without internet</li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Large text for elders</li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free to start</li>
+          </ul>
+        </div>
+
+        <!-- Animated phone: a live, coded version of the Today screen. -->
+        <div class="hero-visual rise" style="--d:450ms">
+          <div class="phone" aria-label="The Swasth Today screen, animated" role="img">
+            <div class="phone-notch"></div>
+            <div class="phone-screen today">
+              <div class="toast" id="toast">
+                <img src="assets/logo.svg" alt="" width="22" height="22">
+                <div><b>Time for Metformin 500 mg</b><span>1 tablet · after breakfast</span></div>
+                <em>Taken</em>
+              </div>
+              <div class="today-head">
+                <b data-greet>Good morning, Asha</b>
+                <span>Thursday, 10 December</span>
+              </div>
+              <div class="today-card dose" id="dose">
+                <div class="pill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg></div>
+                <div class="dose-text"><b>Metformin 500 mg</b><span>8:00 AM · 1 tablet</span></div>
+                <button class="take" tabindex="-1" aria-hidden="true"><span class="label">Taken</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+              </div>
+              <div class="today-card dose later">
+                <div class="pill-icon coral"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v14"/></svg></div>
+                <div class="dose-text"><b>Amlodipine 5 mg</b><span>9:00 PM · 1 tablet</span></div>
+                <small>Later</small>
+              </div>
+              <div class="today-row">
+                <div class="mini ring-card">
+                  <svg viewBox="0 0 44 44" class="ring"><circle cx="22" cy="22" r="18"/><circle class="ring-fill" id="stepsRing" cx="22" cy="22" r="18"/></svg>
+                  <div><b id="steps">3,240</b><span>steps</span></div>
+                </div>
+                <div class="mini water-card">
+                  <div class="glasses" id="glasses" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <span><b id="water">4</b> of 8 glasses</span>
+                </div>
+              </div>
+              <div class="today-card bp">
+                <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+                <div><b>BP 126/82</b><span>Normal · this morning</span></div>
+                <i class="chip good">Normal</i>
+              </div>
+              <div class="today-card move">
+                <canvas data-figure="march" data-backdrop="false" aria-hidden="true"></canvas>
+                <div><b>Today's move</b><span>March in place · 1 min</span></div>
+                <i class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i>
+              </div>
+              <div class="tabbar" aria-hidden="true">
+                <span class="on"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Today</span>
+                <span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Health</span>
+                <span><svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2.5-7 2.5 2v5M7.5 12l2-4h4l2 3 2.5 1"/></svg>Activity</span>
+                <span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2A5 5 0 0 1 21 19"/></svg>Family</span>
+              </div>
+            </div>
+          </div>
+          <div class="float-card fc-1">
+            <span class="fc-icon coral"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg></span>
+            <div><b>Rohan was told</b><span>Mom missed her 9 PM dose</span></div>
+          </div>
+          <div class="float-card fc-2">
+            <span class="fc-icon sun"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg></span>
+            <div><b>12-day streak</b><span>Keep it going!</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== STATS -->
+    <section class="stats" aria-label="Swasth in numbers">
+      <div class="wrap stats-grid">
+        <div class="stat reveal"><b data-count="4">0</b><span>languages: English, हिन्दी, ગુજરાતી, मराठी</span></div>
+        <div class="stat reveal"><b data-count="27">0</b><span>guided exercises with animated demos</span></div>
+        <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>of reminders work without internet</span></div>
+        <div class="stat reveal"><b data-count="30" data-suffix=" min">0</b><span>after a missed dose, family is told</span></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= FEATURES -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Everything in one place</p>
+          <h2>Simple enough for grandparents.<br>Useful for the whole family.</h2>
+        </div>
+        <div class="features">
+          <article class="feature reveal">
+            <div class="f-icon teal"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg></div>
+            <h3>Medicine reminders</h3>
+            <p>Reminders ring on time even without internet. Tap "Taken" right from the notification, keep track of pills left and get a refill alert before you run out.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="f-icon coral"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M7 12h3l1.5-3 2 6 1.5-3H17"/></svg></div>
+            <h3>Health log</h3>
+            <p>Note BP, sugar and other readings in seconds. Colours show what is normal, and charts show how you are doing over weeks.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="f-icon water"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+            <h3>Water reminders</h3>
+            <p>Gentle nudges through the day and one tap per glass. A small habit that makes a big difference, especially in summer.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="f-icon sun"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2A5 5 0 0 1 21 19"/></svg></div>
+            <h3>Family circle</h3>
+            <p>Invite family with a code. Choose what to share. If a dose is missed, your caregiver gets an alert, so they can call before it matters.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="f-icon alert"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.01"/></svg></div>
+            <h3>SOS and Medical ID</h3>
+            <p>One big button sends your location to family and your emergency contacts. Your blood group, allergies and contacts are ready for a doctor.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="f-icon teal"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div>
+            <h3>Doctor report</h3>
+            <p>A one-page summary of your medicines, how often you took them and your readings with averages. Show it at your next visit or send it on WhatsApp.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= EXERCISE -->
+    <section class="section tint" id="exercise">
+      <div class="wrap split">
+        <div class="split-copy">
+          <p class="eyebrow reveal">Move a little every day</p>
+          <h2 class="reveal">Exercise you can actually follow</h2>
+          <p class="lead reveal">Every exercise has an animated guide that shows the movement, with a timer and spoken steps. Chair exercises, stretching, yoga, breathing and strength, all safe to start at any age.</p>
+          <ul class="ticks reveal">
+            <li><b>Search anything:</b> type "running", "knee" or "दौड़" and get the right moves.</li>
+            <li><b>Activity guides</b> for running, brisk walking, strength and yoga: correct technique, warm-up before, cool-down after, common mistakes and safety tips.</li>
+            <li><b>Walk and run tracking</b> with GPS, steps from your phone, streaks and plans.</li>
+          </ul>
+          <div class="coach reveal">
+            <div class="coach-icon"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></div>
+            <div>
+              <b>Ask the AI coach</b>
+              <p>"How do I start running at 50?" Get short, safe steps in your own language.</p>
+            </div>
+          </div>
+        </div>
+        <div class="split-visual">
+          <div class="figure-stage reveal">
+            <canvas data-figure="run,march,squat,armCircles,lunge,highKnees,hipCircles,wallPushup,walk" data-label="#figLabel" data-cycle="4200" aria-hidden="true"></canvas>
+            <div class="figure-label"><span class="live"></span><span id="figLabel">Running</span></div>
+          </div>
+          <div class="shots">
+            <figure class="phone small tilt-l reveal"><img src="assets/img/screen-exercises.jpg" alt="Swasth exercise library with activity guides and search" loading="lazy" width="560" height="1217"></figure>
+            <figure class="phone small tilt-r reveal"><img src="assets/img/screen-running-guide.jpg" alt="Running guide with an animated runner and technique steps" loading="lazy" width="560" height="1217"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Warm up, move, cool down</p>
+          <h2>Running the right way, step by step</h2>
+        </div>
+        <div class="gallery" id="gallery">
+          <figure class="phone reveal"><img src="assets/img/screen-running-guide.jpg" alt="Running guide" loading="lazy" width="560" height="1217"><figcaption>Watch the technique</figcaption></figure>
+          <figure class="phone reveal"><img src="assets/img/screen-warmup.jpg" alt="Warm-up list with six animated moves" loading="lazy" width="560" height="1217"><figcaption>Warm up in 5 minutes</figcaption></figure>
+          <figure class="phone reveal"><img src="assets/img/screen-player.jpg" alt="Exercise player with timer and steps" loading="lazy" width="560" height="1217"><figcaption>Follow along with a timer</figcaption></figure>
+          <figure class="phone reveal"><img src="assets/img/screen-safety.jpg" alt="Common mistakes and safety tips" loading="lazy" width="560" height="1217"><figcaption>Avoid common mistakes</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= FAMILY -->
+    <section class="section" id="family">
+      <div class="wrap split reverse">
+        <div class="split-copy">
+          <p class="eyebrow reveal">Care from anywhere</p>
+          <h2 class="reveal">Your parents take their medicine. You get peace of mind.</h2>
+          <p class="lead reveal">Living in another city? Swasth tells you when something needs attention, without calling ten times a day.</p>
+          <ol class="steps reveal">
+            <li><span>1</span><div><b>Create a family circle</b>Share the 6-letter code on WhatsApp.</div></li>
+            <li><span>2</span><div><b>Choose what to share</b>Medicines, readings or activity. Each one is your choice.</div></li>
+            <li><span>3</span><div><b>Get alerts that matter</b>A missed dose or an SOS reaches the caregiver straight away.</div></li>
+          </ol>
+        </div>
+        <div class="split-visual">
+          <div class="flow reveal" aria-label="A missed dose on Mom's phone becomes an alert on Rohan's phone" role="img">
+            <div class="flow-card mom">
+              <div class="avatar">A</div>
+              <div><b>Asha (Mom)</b><span>Amlodipine 5 mg · 9:00 PM</span></div>
+              <i class="chip watch">Missed</i>
+            </div>
+            <svg class="flow-line" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0 V120"/></svg>
+            <div class="flow-hub"><img src="assets/logo.svg" alt="" width="44" height="44"><span>Swasth checks after 30 minutes</span></div>
+            <svg class="flow-line" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0 V120"/></svg>
+            <div class="flow-card son">
+              <div class="bell"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg></div>
+              <div><b>Rohan's phone</b><span>Mom hasn't taken her 9 PM medicine</span></div>
+              <i class="chip call">Call</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== TURF -->
+    <section class="section dark" id="turf">
+      <div class="wrap split">
+        <div class="split-copy">
+          <p class="eyebrow light reveal">A game that gets you walking</p>
+          <h2 class="reveal">Walk to claim your neighbourhood</h2>
+          <p class="lead reveal">Turf turns your daily walk into a friendly game. Every street you walk claims map tiles. Keep your streak alive to guard them, and see who leads your family this week.</p>
+          <div class="legend reveal">
+            <span><i class="lg-yours"></i>Yours</span>
+            <span><i class="lg-others"></i>Others (guarded)</span>
+            <span><i class="lg-free"></i>Up for grabs</span>
+          </div>
+        </div>
+        <div class="split-visual">
+          <div class="turf-map reveal">
+            <canvas id="turfCanvas" aria-label="Animated map: a walker claims hexagon tiles" role="img"></canvas>
+            <div class="turf-badge"><b id="tiles">0</b> tiles claimed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== LANGUAGES -->
+    <section class="section" id="languages">
+      <div class="wrap center">
+        <p class="eyebrow reveal">Speaks your language</p>
+        <h2 class="reveal">
+          <span class="rotator" aria-live="polite"><span id="hello">Good morning</span></span>
+        </h2>
+        <p class="lead narrow reveal">The whole app works in English, Hindi, Gujarati and Marathi, and switches in one tap. Elder mode makes text and buttons bigger, and exercise steps are read aloud.</p>
+        <div class="lang-pills reveal">
+          <span class="pill" data-lang="en">English</span>
+          <span class="pill" data-lang="hi">हिन्दी</span>
+          <span class="pill" data-lang="gu">ગુજરાતી</span>
+          <span class="pill" data-lang="mr">मराठी</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== PRIVACY -->
+    <section class="section tint" id="privacy">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Private by design</p>
+          <h2>Your health data belongs to you</h2>
+        </div>
+        <div class="trust">
+          <div class="trust-item reveal"><div class="t-icon"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><b>Encrypted on your phone</b><p>Everything is stored in an encrypted database, with an optional fingerprint or face lock.</p></div>
+          <div class="trust-item reveal"><div class="t-icon"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><b>No account needed</b><p>Use every reminder and log without signing up. Sign in only for backup and family sharing.</p></div>
+          <div class="trust-item reveal"><div class="t-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2 2 4-4"/></svg></div><b>You choose what family sees</b><p>Share medicines, readings and activity separately, and stop sharing any time.</p></div>
+          <div class="trust-item reveal"><div class="t-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></div><b>Delete everything</b><p>Delete your account from Settings and all your data is removed from our servers.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== PRICING -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Pricing</p>
+          <h2>Free for everyday care</h2>
+        </div>
+        <div class="plans">
+          <div class="plan reveal">
+            <h3>Free</h3>
+            <p class="price">₹0 <span>forever</span></p>
+            <ul>
+              <li>Unlimited medicine reminders</li>
+              <li>Health log and water reminders</li>
+              <li>All exercises and activity guides</li>
+              <li>Family circle with 1 caregiver</li>
+              <li>SOS and Medical ID</li>
+              <li>30 days of history</li>
+            </ul>
+            <a class="btn btn-ghost" href="#download">Download free</a>
+          </div>
+          <div class="plan featured reveal">
+            <span class="badge">For families</span>
+            <h3>Swasth Family</h3>
+            <p class="price">One plan <span>for the whole family</span></p>
+            <ul>
+              <li>Everything in Free</li>
+              <li>Add as many caregivers as you like</li>
+              <li>90-day charts and reports</li>
+              <li>All workout plans</li>
+              <li>Save your streak without watching ads</li>
+              <li>No ads</li>
+            </ul>
+            <a class="btn" href="#download">Start with Free</a>
+            <small>Monthly or yearly. See the price in the app. Cancel any time from the Play Store or App Store.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ FAQ -->
+    <section class="section tint" id="faq">
+      <div class="wrap narrow-wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Questions</p>
+          <h2>Frequently asked</h2>
+        </div>
+        <div class="faq">
+          <details class="reveal"><summary>Does Swasth work without internet?</summary><p>Yes. Reminders, the health log, water and exercises all work offline. Internet is only needed for family sharing, backup, the leaderboard and the AI coach.</p></details>
+          <details class="reveal"><summary>Do I need to create an account?</summary><p>No. You can use Swasth on your own without signing up. Sign in with your phone number only when you want to back up your data or join a family circle.</p></details>
+          <details class="reveal"><summary>Can my family see all my health data?</summary><p>Only what you choose. Medicines, readings and activity each have their own switch, and you can leave the circle at any time.</p></details>
+          <details class="reveal"><summary>Is it easy for elderly parents?</summary><p>Swasth was designed with them in mind: big buttons, elder mode with larger text, exercise steps read aloud, and every screen in Hindi, Gujarati or Marathi.</p></details>
+          <details class="reveal"><summary>Is the AI coach a doctor?</summary><p>No. The coach gives general, safe exercise tips. It does not diagnose or give medicine advice, and it tells you to stop and call a doctor if you mention warning signs like chest pain.</p></details>
+          <details class="reveal"><summary>Is Swasth a medical device?</summary><p>No. Swasth helps you remember and record. Always follow your doctor's advice about your medicines and readings.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= DOWNLOAD -->
+    <section class="section download" id="download">
+      <div class="wrap download-inner reveal">
+        <canvas class="dl-figure" data-figure="walk" data-backdrop="false" aria-hidden="true"></canvas>
+        <div>
+          <h2>Start caring for your family today</h2>
+          <p>Swasth is coming soon to Android and iPhone.</p>
+          <div class="stores">
+            <a class="store" data-store="android" href="#download" aria-disabled="true">
+              <svg viewBox="0 0 24 24"><path d="M4 3.5v17l9.5-8.5zM14.6 13l2.6 2.4-10.4 5.8zM14.6 11 6.8 2.8l10.4 5.8zM18.3 9.3l2.7 1.5c.9.5.9 1.8 0 2.4l-2.7 1.5L15.5 12z"/></svg>
+              <span><small>Coming soon on</small>Google Play</span>
+            </a>
+            <a class="store" data-store="ios" href="#download" aria-disabled="true">
+              <svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.2 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>
+              <span><small>Coming soon on the</small>App Store</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Swasth</span></a>
+        <p class="muted">Medicine reminders and health care for the whole family.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#exercise">Exercise</a>
+        <a href="#family">Family</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+      </nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Swasth helps you remember and record. It is not a medical device and does not replace advice from your doctor.</p>
+      <p>© <span data-year>2026</span> Swasth</p>
+    </div>
+  </footer>
+
+  <script src="js/figure.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
