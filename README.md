@@ -1,6 +1,9 @@
 # Swasth website
 
-Marketing website for the [Swasth app](https://github.com/jpmodi-25007/swasth-app), with its privacy policy and terms of use.
+Marketing website for the Swasth app, with its privacy policy and terms of use.
+
+**Live:** https://jpmodi-25007.github.io/swasth-website/  
+**Privacy policy:** https://jpmodi-25007.github.io/swasth-website/privacy.html
 
 Plain HTML, CSS and JavaScript: no build step and no dependencies. Colours match the app theme, and the animated exercise figure in `js/figure.js` is a port of the app's own figure painter with the same keyframes.
 
@@ -25,7 +28,7 @@ Then open http://localhost:4173.
 
 Any static host works: GitHub Pages, Netlify, Cloudflare Pages or Firebase Hosting. Serve the repository root as is.
 
-- **GitHub Pages:** Settings → Pages → Deploy from branch → `main`, folder `/`. On a free GitHub plan the repository must be public for Pages to work.
+- **GitHub Pages (in use):** pushes to `main` publish automatically. Set up under Settings → Pages → Deploy from branch → `main`, folder `/`. On a free GitHub plan the repository must be public for Pages to work.
 - **Firebase Hosting:** `firebase init hosting`, with the public directory set to `.`, then `firebase deploy`.
 
 ## Before launch
@@ -33,7 +36,7 @@ Any static host works: GitHub Pages, Netlify, Cloudflare Pages or Firebase Hosti
 - [ ] Add the real Google Play and App Store links to the two `.store` buttons in `index.html` (they are marked "Coming soon" and disabled for now).
 - [ ] Add a support email to section 14 of `privacy.html`, and have a lawyer review the privacy policy and terms.
 - [ ] Replace the screenshots in `assets/img/` with final store screenshots if the design changes.
-- [ ] Set `og:image` to a full URL once the domain is known.
+- [ ] If you move to your own domain, update `og:url`, `og:image` and `canonical` in `index.html`, and the `<base>` in `404.html`.
 
 ## Animations
 
